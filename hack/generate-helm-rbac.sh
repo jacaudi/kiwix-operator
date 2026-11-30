@@ -21,13 +21,6 @@ if [[ ! -f "${INPUT_FILE}" ]]; then
     exit 1
 fi
 
-# Check for yq
-if ! command -v yq &> /dev/null; then
-    echo "Error: yq is required but not installed."
-    echo "Install with: brew install yq (macOS) or snap install yq (Linux)"
-    exit 1
-fi
-
 # Generate the template file
 cat > "${OUTPUT_FILE}" << 'HEADER'
 {{/*
@@ -46,8 +39,8 @@ rbac:
 HEADER
 
 # Extract and format rules from the kubebuilder-generated YAML
-# Use yq to output proper YAML format with correct indentation
-yq eval '.rules' "${INPUT_FILE}" | sed 's/^/        /' >> "${OUTPUT_FILE}"
+# Use yq (a pinned go tool, see go.mod) to output proper YAML format with correct indentation
+go -C "${REPO_ROOT}" tool yq eval '.rules' "${INPUT_FILE}" | sed 's/^/        /' >> "${OUTPUT_FILE}"
 
 cat >> "${OUTPUT_FILE}" << 'FOOTER'
   bindings:

@@ -19,8 +19,10 @@ task manifests    # CRDs, ClusterRole, and the chart's copy of the CRDs
 ```
 
 `task verify-generated` fails when generated artifacts (deepcopy, CRDs, RBAC,
-chart copies) are stale, so run `task generate manifests` after changing the
-API types or kubebuilder markers.
+chart copies) are stale, so run `./hack/regenerate.sh` after changing the API
+types or kubebuilder markers. It needs only Go: controller-gen and yq are Go
+tool dependencies pinned in `go.mod`, and Renovate runs the same script after
+a controller-tools bump.
 
 | Level | What it covers |
 |---|---|
