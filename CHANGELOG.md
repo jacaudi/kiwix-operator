@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/jacaudi/kiwix-operator/compare/v1.0.0...v1.0.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **renovate:** group controller-tools with the k8s libraries and regenerate on k8s and yq bumps ([c2f4121](https://github.com/jacaudi/kiwix-operator/commit/c2f4121aceb98a142cc7de67085888cf67ae985d))
+* **renovate:** regenerate with hack/regenerate.sh and go tool controller-gen ([2e605db](https://github.com/jacaudi/kiwix-operator/commit/2e605dbdde9e57556f933111f2020da496583bb8))
+
 ## 1.0.0 (2026-11-27)
 
 
