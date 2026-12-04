@@ -6,9 +6,6 @@
     "github>jacaudi/renovate-config:helm",
     "github>jacaudi/renovate-config:kubernetes"
   ],
-  "semanticCommitType": "deps",
-  "semanticCommitScope": null,
-  "commitMessagePrefix": "deps:",
   "customManagers": [
     {
       "customType": "regex",
